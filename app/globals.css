@@ -1314,6 +1314,7 @@ input[type="range"] {
 }
 .reserva {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 15px;
 }
 .reserva-preco {
@@ -1330,7 +1331,7 @@ input[type="range"] {
 .saidas,
 .novas-datas {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
   gap: 8px;
 }
 .saidas {
@@ -2266,6 +2267,7 @@ dd {
 }
 .lista-painel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 .lista-painel .bloco-titulo {
@@ -2363,6 +2365,7 @@ dd {
 }
 .passeio-painel-topo {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
@@ -2613,6 +2616,9 @@ dd {
   .fecha-filtros {
     justify-self: end;
   }
+}
+
+@media (max-width: 1180px) {
   .disputa {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2766,6 +2772,19 @@ dd {
   .toasts {
     top: 78px;
     right: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .passeio-painel > .foto {
+    width: 76px;
+  }
+  .reserva,
+  .bloco {
+    padding: 16px 14px;
+  }
+  .porto-bloco {
+    padding: 0;
   }
 }
 

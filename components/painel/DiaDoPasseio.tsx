@@ -56,7 +56,7 @@ export default function DiaDoPasseio() {
   const mar = Math.min(1, Math.max(0.05, ((tempo?.ondas ?? 0.8) - 0.7) / 1.5));
   const alerta = (tempo?.ondas ?? 0) >= 1.6;
   const doMar = saidas.filter((x) => x.p.dependeDoMar);
-  const pendentes = doMar.filter((x) => x.s.status === "prevista").length;
+  const pendentes = doMar.filter((x) => x.s.status === "prevista" && momento(x.s) > Date.now()).length;
   const gente = saidas.reduce((n, x) => n + (x.s.status === "cancelada" ? 0 : x.ocupadas), 0);
   const retido = saidas.reduce((n, x) => n + x.reservas.reduce((m, r) => (ativa(r) || r.estado === "escolher" ? m + r.total : m), 0), 0);
   const escolhendo = saidas.reduce((n, x) => n + x.reservas.filter((r) => r.estado === "escolher").length, 0);

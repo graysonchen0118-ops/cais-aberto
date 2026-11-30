@@ -84,6 +84,8 @@ export function cria(agora: number, passeios: Passeio[]) {
           s.motivo = p.dependeDoMar ? "mar" : um<Motivo>(["chuva", "grupo", "guia"]);
         } else if (d < 0) s.status = "realizada";
         else if (passou) s.status = "realizada";
+        // Quem já saiu não está mais à espera de decisão.
+        else if (momento(s) < agora) s.status = "confirmada";
         else if (d <= 1 && !p.dependeDoMar && sorte() < 0.7) s.status = "confirmada";
         saidas.push(s);
 

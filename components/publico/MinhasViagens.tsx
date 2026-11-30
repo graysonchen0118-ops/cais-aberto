@@ -26,7 +26,13 @@ export default function MinhasViagens() {
         const p = estado.passeios.find((x) => x.id === r.passeioId);
         return s && p ? [{ r, s, p }] : [];
       })
-      .sort((a, b) => ordem[a.r.estado] - ordem[b.r.estado] || momento(a.s) - momento(b.s));
+      .sort((a, b) => {
+        const grupo = ordem[a.r.estado] - ordem[b.r.estado];
+        if (grupo) return grupo;
+        // Entre as que esperam uma escolha, a notícia mais nova vem primeiro.
+        if (a.r.estado === "escolher") return b.r.historico[b.r.historico.length - 1].quando - a.r.historico[a.r.historico.length - 1].quando;
+        return momento(a.s) - momento(b.s);
+      });
   }, [estado]);
 
   const opcoes = useMemo(() => {
